@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import Spitch from 'spitch';
+import Spitch from '../dist/index.mjs';
 import { readFileMetadata } from '../examples/rate-limited-batch.mjs';
 
 for (const [statuses, advice, message] of [
