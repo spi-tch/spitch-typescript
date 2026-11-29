@@ -37,7 +37,7 @@ console.log(content);
 Create a key in your workspace's [API keys](https://spitch.app/api/keys) and set it as `SPITCH_API_KEY` in your terminal. In a new directory, save [first-request.mjs](examples/first-request.mjs) and run:
 
 ```sh
-npm install spitch@1.51.0
+npm install spitch@1.52.0
 node first-request.mjs
 ```
 
