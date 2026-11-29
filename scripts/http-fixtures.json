@@ -90,5 +90,40 @@
       "request_id": "test-request",
       "text": "Hello"
     }
+  },
+  "GET /v1/voices": {
+    "response": {
+      "voices": []
+    }
+  },
+  "POST /v1/voices": {
+    "multipart": true,
+    "required": ["audio", "transcript", "name", "consent"],
+    "response": {
+      "voice_id": "voice_sdk_fixture",
+      "name": "SDK example",
+      "kind": "custom",
+      "status": "ready",
+      "language": "en",
+      "created_at": "2026-11-29T09:00:00Z",
+      "updated_at": "2026-11-29T09:00:00Z"
+    }
+  },
+  "GET /v1/voices/voice_sdk_fixture": {
+    "response": {
+      "voice_id": "voice_sdk_fixture",
+      "name": "SDK example",
+      "kind": "custom",
+      "status": "ready",
+      "language": "en",
+      "created_at": "2026-11-29T09:00:00Z",
+      "updated_at": "2026-11-29T09:00:00Z"
+    }
+  },
+  "DELETE /v1/voices/voice_sdk_fixture": {
+    "response": {
+      "deleted": true,
+      "voice_id": "voice_sdk_fixture"
+    }
   }
 }
