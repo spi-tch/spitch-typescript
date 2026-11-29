@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.52.0 (2026-11-29)
+
+* Submit background transcription jobs, retrieve their status by ID, and wait with a configurable deadline.
+* Handle HTTP 429 on a file batch with bounded retries and the server’s retry delay. [Example](examples/rate-limited-batch.mjs)
+* Generate an Igbo greeting, save the WAV, and match its request ID in Studio Logs. [Starter](examples/first-request.mjs)
+
 ## 1.51.0 (2026-11-24)
 
 * Transcribe a public audio URL with `client.speech.transcribe` or pass `content` to upload a recording.

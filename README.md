@@ -32,6 +32,17 @@ const content = await response.blob();
 console.log(content);
 ```
 
+### Make your first speech request
+
+Create a key in your workspace's [API keys](https://spitch.app/api/keys) and set it as `SPITCH_API_KEY` in your terminal. In a new directory, save [first-request.mjs](examples/first-request.mjs) and run:
+
+```sh
+npm install spitch@1.52.0
+node first-request.mjs
+```
+
+The example generates an Igbo greeting with Ngozi, saves the audio to `hello.wav`, and prints the request ID from the response headers. Open the file to listen. In the same workspace's [Logs](https://spitch.app/api/logs), open the recent `POST /v1/speech` call and compare its request ID with the one in your terminal. If the response omits the ID, the audio is still saved and the example reports that the ID is unavailable.
+
 ### Request & Response types
 
 This library includes TypeScript definitions for all request params and response fields. You may import and use them like so:
@@ -118,6 +129,12 @@ Error codes are as follows:
 Certain errors will be automatically retried 2 times by default, with a short exponential backoff.
 Connection errors (for example, due to a network connectivity problem), 408 Request Timeout, 409 Conflict,
 429 Rate Limit, and >=500 Internal errors will all be retried by default.
+
+The [bounded batch example](examples/rate-limited-batch.mjs) reads metadata for workspace files one at a time. It prints the server’s retry advice, allows three total attempts within 30 seconds per file and stops on a billing failure. With `SPITCH_API_KEY` set, run:
+
+```sh
+node examples/rate-limited-batch.mjs FILE_ID [FILE_ID ...]
+```
 
 You can use the `maxRetries` option to configure or disable this:
 
