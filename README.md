@@ -90,6 +90,35 @@ await client.speech.transcribe({ content: await toFile(Buffer.from('my bytes'), 
 await client.speech.transcribe({ content: await toFile(new Uint8Array([0, 1, 2]), 'file') });
 ```
 
+## Receive a signed webhook
+
+Use the webhook endpoint’s signing secret and the original request bytes. In a Fetch-compatible handler, call the verifier before parsing the body. The helper works offline and needs no API key.
+
+```ts
+import { verifyWebhookSignature } from 'spitch';
+
+async function verifyRequest(request: Request, endpointSecret: string) {
+  const rawBody = new Uint8Array(await request.arrayBuffer());
+  const valid = await verifyWebhookSignature(
+    rawBody,
+    request.headers.get('Spitch-Signature'),
+    endpointSecret,
+  );
+  if (!valid) throw new Error('Invalid webhook signature');
+  return JSON.parse(new TextDecoder().decode(rawBody));
+}
+```
+
+The default tolerance is 300 seconds in either direction. Rotation adds a second `v1` signature during the 24-hour overlap. Configure the new secret before that overlap ends. The signed JSON includes the event name and resource ID. The separate `Spitch-Event` and `Spitch-Delivery-ID` headers are outside the signature.
+
+To try the [Node receiver](examples/webhook-receiver.mjs) on macOS or Linux, set `SPITCH_WEBHOOK_SECRET` to your endpoint signing secret and run:
+
+```sh
+node examples/webhook-receiver.mjs --port 8000 --inbox ./webhook-inbox
+```
+
+The receiver listens on loopback at `/webhooks/spitch` and accepts bodies up to 1 MiB. Give each endpoint its own persistent inbox directory on a filesystem that supports atomic hard links. Each signed event and resource ID produces one receipt, even after concurrent deliveries or a restart. Studio test deliveries use `data.task_id`; regular deliveries use `data.id`. Successful responses report `accepted` or `duplicate`. A write failure returns 503 so Spitch can retry. When adapting this example to update a database, store the idempotency key and the application change in the same transaction.
+
 ## Handling errors
 
 When the library is unable to connect to the API,

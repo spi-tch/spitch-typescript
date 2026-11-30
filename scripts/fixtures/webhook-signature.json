@@ -1,0 +1,7 @@
+{
+  "timestamp": 1800000000,
+  "current": "whsec_fixture_current",
+  "previous": "whsec_fixture_previous",
+  "body": "{\"event\":\"transcription.succeeded\",\"data\":{\"id\":\"job_demo_01\",\"text\":\"\\u1eb8 k\\u00e1\\u00e0r\\u1ecd\\u0300\"}}",
+  "header": "t=1800000000,v1=ad10929a512e16f898853d98d49b2d49d6f38711424dc7c4ef3027c6845323d9,v1=c1d6715a7f73f66a8e1999fb944406694f56017ebc93ca0dfdd6bc24ab3e7d98"
+}

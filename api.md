@@ -1,3 +1,7 @@
+# Webhooks
+
+`await verifyWebhookSignature(rawBody, signatureHeader, secret, { toleranceSeconds: 300 })` returns a boolean. Import the helper directly from `spitch`. Pass the original `Uint8Array` or Node `Buffer`, the `Spitch-Signature` header, and the endpoint’s signing secret. The optional tolerance uses whole nonnegative seconds. [Runnable receiver](examples/webhook-receiver.mjs)
+
 # Speech
 
 Types:
