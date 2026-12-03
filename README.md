@@ -61,6 +61,16 @@ const response: Response = await client.speech.generate(params);
 
 Documentation for each method, request param, and response field are available in docstrings and will appear on hover in most modern editors.
 
+## Register a voice
+
+With the speaker’s permission, use a short recording and its exact transcript. The [registered voice example](examples/registered-voice.mjs) creates a custom voice, lists the workspace’s voices, retrieves the new voice by ID, and generates a WAV using that ID. It deletes the voice it created when the example finishes.
+
+Set `SPITCH_API_KEY` and run the example with your recording and transcript. The optional last argument is the recording’s language code. The example writes a new file named `registered-voice.wav`.
+
+```sh
+node examples/registered-voice.mjs --consent my-recording.wav "The words spoken in my recording." en
+```
+
 ## File uploads
 
 Request parameters that correspond to file uploads can be passed in many different forms:

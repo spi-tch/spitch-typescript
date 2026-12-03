@@ -158,7 +158,7 @@ export interface SpeechGenerateParams {
   text: string;
 
   /**
-   * The voice you want to be used for audio generation.
+   * A built-in voice or the voice_id returned by voices.register().
    */
   voice:
     | 'sade'
@@ -188,7 +188,8 @@ export interface SpeechGenerateParams {
     | 'ufoma'
     | 'tega'
     | 'justice'
-    | 'boma';
+    | 'boma'
+    | (string & {});
 
   /**
    * The audio format for the returned audio data, defaults to `wav`.

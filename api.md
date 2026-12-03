@@ -51,3 +51,12 @@ Read the prepaid USD credit for the account that owns the API key with `await cl
 ## Background transcription
 
 `client.speech.submitTranscription()`, `client.speech.getTranscription()`, `client.speech.waitForTranscription()`. See the [two-process example](examples/transcription-job.mjs).
+
+# Voices
+
+- `client.voices.list()` returns `{ voices: Voice[] }` with ready built-in voices and the workspace’s ready custom voices. An empty result contains an empty array.
+- `client.voices.register({ audio, transcript, name, consent: true, language? })` uploads a speaker-authorized recording with its exact transcript. The result contains the new `voice_id`. Registration sends one request.
+- `client.voices.retrieve(voiceID)` returns voice metadata. Pass its `voice_id` directly to `client.speech.generate({ text, voice: voice_id })`.
+- `client.voices.delete(voiceID)` deletes an owned custom voice and returns `{ deleted, voice_id }`. Built-in voices are read-only.
+
+[Runnable Node.js example](examples/registered-voice.mjs)

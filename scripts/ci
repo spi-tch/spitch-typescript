@@ -19,9 +19,12 @@ for ext in cts mts; do
   cat > "consumer.$ext" <<'TS'
 import Spitch from 'spitch';
 import { Files } from 'spitch/resources/files';
+import { Voices } from 'spitch/resources/voices';
 const client = new Spitch({ apiKey: 'test' });
 const files: Files = client.files;
+const voices: Voices = client.voices;
 void files;
+void voices;
 TS
 done
 "$tsc" --strict --target es2022 --module nodenext consumer.cts consumer.mts

@@ -40,6 +40,13 @@ import {
   TranscriptionJob,
 } from './resources/speech';
 import { Diacritics, Text, TextToneMarkParams, TextTranslateParams, Translation } from './resources/text';
+import {
+  Voices,
+  type Voice,
+  type VoiceListResponse,
+  type VoiceRegisterParams,
+  type VoiceDeleteResponse,
+} from './resources/voices';
 import { type Fetch } from './internal/builtin-types';
 import { HeadersLike, NullableHeaders, buildHeaders } from './internal/headers';
 import { FinalRequestOptions, RequestOptions } from './internal/request-options';
@@ -799,6 +806,7 @@ export class Spitch {
   speech: API.Speech = new API.Speech(this);
   text: API.Text = new API.Text(this);
   balance: API.Balance = new API.Balance(this);
+  voices: API.Voices = new API.Voices(this);
   files: API.Files = new API.Files(this);
 }
 
@@ -806,6 +814,7 @@ Spitch.Speech = Speech;
 Spitch.Text = Text;
 Spitch.Balance = Balance;
 Spitch.Files = Files;
+Spitch.Voices = Voices;
 
 export declare namespace Spitch {
   export type RequestOptions = Opts.RequestOptions;
@@ -828,6 +837,14 @@ export declare namespace Spitch {
     type Translation as Translation,
     type TextToneMarkParams as TextToneMarkParams,
     type TextTranslateParams as TextTranslateParams,
+  };
+
+  export {
+    Voices as Voices,
+    type Voice as Voice,
+    type VoiceListResponse as VoiceListResponse,
+    type VoiceRegisterParams as VoiceRegisterParams,
+    type VoiceDeleteResponse as VoiceDeleteResponse,
   };
 
   export {

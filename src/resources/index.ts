@@ -27,3 +27,10 @@ export {
   type TextToneMarkParams,
   type TextTranslateParams,
 } from './text';
+export {
+  Voices,
+  type Voice,
+  type VoiceListResponse,
+  type VoiceRegisterParams,
+  type VoiceDeleteResponse,
+} from './voices';
