@@ -37,10 +37,12 @@ Methods:
 
 - <code title="get /v1/files">client.files.<a href="./src/resources/files.ts">list</a>({ ...params }) -> FileMetasFilesCursor</code>
 - <code title="delete /v1/files/{file_id}">client.files.<a href="./src/resources/files.ts">delete</a>(fileID) -> FileDeleteResponse</code>
-- <code title="get /v1/files/{file_id}/url">client.files.<a href="./src/resources/files.ts">download</a>(fileID, { ...params }) -> unknown</code>
+- <code title="get /v1/files/{file_id}/url">client.files.<a href="./src/resources/files.ts">download</a>(fileID, { ...params }) -> <a href="./src/resources/files.ts">FileDownloadResponse</a></code>
 - <code title="get /v1/files/{file_id}">client.files.<a href="./src/resources/files.ts">get</a>(fileID) -> FileMeta</code>
 - <code title="post /v1/files">client.files.<a href="./src/resources/files.ts">upload</a>({ ...params }) -> FileMeta</code>
 - <code title="get /v1/files:usage">client.files.<a href="./src/resources/files.ts">usage</a>() -> FileUsage</code>
+
+Set `SPITCH_API_KEY` for the workspace that owns the file and run [`node examples/download-file.mjs FILE_ID OUTPUT_PATH`](./examples/download-file.mjs) to save the audio. The link expires at `expires_at`. Call `files.download` again for a fresh link.
 
 # Balance
 

@@ -27,13 +27,13 @@ export class Files extends APIResource {
   }
 
   /**
-   * Download File
+   * Create a signed URL for a ready workspace file.
    */
   download(
     fileID: string,
     query: FileDownloadParams | null | undefined = {},
     options?: RequestOptions,
-  ): APIPromise<unknown> {
+  ): APIPromise<FileDownloadResponse> {
     return this._client.get(path`/v1/files/${fileID}/url`, { query, ...options });
   }
 
@@ -109,11 +109,25 @@ export interface FileDeleteResponse {
   status?: boolean;
 }
 
-export type FileDownloadResponse = unknown;
+export interface FileDownloadResponse {
+  file_id: string;
+
+  url: string;
+
+  /** The ISO 8601 timestamp when the signed URL expires. */
+  expires_at: string;
+
+  content_type?: string | null;
+
+  original_name?: string | null;
+
+  size_bytes?: number | null;
+}
 
 export interface FileListParams extends FilesCursorParams {}
 
 export interface FileDownloadParams {
+  /** Lifetime in minutes, from 1 to 60 (default 15). */
   ttl?: number;
 }
 
