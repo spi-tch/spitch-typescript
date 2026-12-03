@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.53.0 (2026-12-03)
+
+* Get a typed signed download link with `client.files.download(fileId)`. Read the expiry from `expires_at` and stream the audio to disk using the signed URL. [Download example](examples/download-file.mjs)
+
 ## 1.52.0 (2026-11-29)
 
 * Submit background transcription jobs, retrieve their status by ID, and wait with a configurable deadline.
