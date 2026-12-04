@@ -23,6 +23,14 @@ export class Speech extends APIResource {
     });
   }
 
+  /** Check an uploaded file or a public audio URL for signed Spitch metadata. */
+  verify(body: SpeechVerifyParams, options?: RequestOptions): APIPromise<AudioSignatureVerification> {
+    return this._client.post(
+      '/v1/audio-signatures/verify',
+      multipartFormRequestOptions({ ...options, body: audioBody(body) }, this._client),
+    );
+  }
+
   /**
    * Convert speech to text. Upload audio file containing speech and get back text
    * that represents the content of the audio file.
@@ -30,7 +38,7 @@ export class Speech extends APIResource {
   transcribe(body: SpeechTranscribeParams, options?: RequestOptions): APIPromise<Transcription> {
     return this._client.post(
       '/v1/transcriptions',
-      multipartFormRequestOptions({ body: transcriptionBody(body), ...options }, this._client),
+      multipartFormRequestOptions({ body: audioBody(body), ...options }, this._client),
     );
   }
 
@@ -41,7 +49,7 @@ export class Speech extends APIResource {
       multipartFormRequestOptions(
         {
           ...options,
-          body: transcriptionBody(body),
+          body: audioBody(body),
           query: { ...options?.query, async: true },
           maxRetries: 0,
         },
@@ -89,7 +97,7 @@ export class Speech extends APIResource {
   }
 }
 
-function transcriptionBody(body: SpeechTranscribeParams) {
+function audioBody(body: SpeechTranscribeParams) {
   const { content, url, ...params } = body;
   if ((content == null) === (url == null)) {
     throw new TypeError('Supply exactly one audio source: content for a file or url for a public audio URL.');
@@ -101,6 +109,20 @@ function transcriptionBody(body: SpeechTranscribeParams) {
   const source = address !== undefined ? { url: address } : { content };
   return { ...params, ...source };
 }
+
+export interface AudioSignatureVerification {
+  generated_by_spitch: boolean;
+  /** True when Spitch verified its signed container metadata. */
+  metadata_verified: boolean;
+  exact_match: boolean;
+  watermark_detected: boolean;
+  /** Confidence of the legacy watermark detector. */
+  confidence: number;
+  /** Original generation request ID, when available in verified metadata. */
+  request_id?: string | null;
+}
+
+export type SpeechVerifyParams = { content: Uploadable; url?: never } | { url: string; content?: never };
 
 export interface TranscriptionJob {
   id: string;
@@ -230,6 +252,8 @@ export type SpeechTranscribeParams = (
 export declare namespace Speech {
   export {
     type Segment as Segment,
+    type AudioSignatureVerification as AudioSignatureVerification,
+    type SpeechVerifyParams as SpeechVerifyParams,
     type Transcription as Transcription,
     type TranscriptionJob as TranscriptionJob,
     type SpeechGenerateParams as SpeechGenerateParams,
