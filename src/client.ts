@@ -36,6 +36,8 @@ import {
   Speech,
   SpeechGenerateParams,
   SpeechTranscribeParams,
+  AudioSignatureVerification,
+  SpeechVerifyParams,
   Transcription,
   TranscriptionJob,
 } from './resources/speech';
@@ -816,6 +818,8 @@ export declare namespace Spitch {
   export {
     Speech as Speech,
     type Segment as Segment,
+    type AudioSignatureVerification as AudioSignatureVerification,
+    type SpeechVerifyParams as SpeechVerifyParams,
     type Transcription as Transcription,
     type TranscriptionJob as TranscriptionJob,
     type SpeechGenerateParams as SpeechGenerateParams,

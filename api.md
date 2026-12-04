@@ -12,6 +12,15 @@ Methods:
 
 Pass one source to `speech.transcribe`: `content` for an upload or `url` for a public HTTP(S) audio URL. [Run the transcription example](examples/transcribe.mjs) with `SPITCH_API_KEY` set.
 
+Verify signed audio metadata with `client.speech.verify`. Supply either a file as `content` or a public HTTP(S) address as `url`. A verified result can include the original generation request ID. A legacy watermark alone leaves the origin unverified. [Run the verification example](examples/verify-audio.mjs) with `SPITCH_API_KEY` set.
+
+```sh
+node examples/verify-audio.mjs --file spitch-generated.wav
+node examples/verify-audio.mjs --file unsigned.wav
+```
+
+Use `--url <public audio URL>` for a hosted recording.
+
 # Text
 
 Types:

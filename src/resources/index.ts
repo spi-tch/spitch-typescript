@@ -15,6 +15,8 @@ export {
 export {
   Speech,
   type Segment,
+  type AudioSignatureVerification,
+  type SpeechVerifyParams,
   type Transcription,
   type TranscriptionJob,
   type SpeechGenerateParams,
