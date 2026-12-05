@@ -45,7 +45,11 @@ export class Files extends APIResource {
   }
 
   /**
-   * Upload a file to your storage.
+   * Upload an audio file to storage as a signed-in workspace member.
+   *
+   * The preliminary Files upload is deprecated for API-key transcription.
+   * Send the recording directly with `client.speech.transcribe({ content: audio })`.
+   * See https://spitch.app/docs/api-reference/files/upload-file for the migration.
    */
   upload(body: FileUploadParams, options?: RequestOptions): APIPromise<FileMeta> {
     return this._client.post('/v1/files', multipartFormRequestOptions({ body, ...options }, this._client));
