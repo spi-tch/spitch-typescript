@@ -63,6 +63,9 @@ Documentation for each method, request param, and response field are available i
 
 ## File uploads
 
+For API-key transcription, send a local recording directly to `speech.transcribe`.
+If your integration calls `files.upload` first, follow the [before-and-after migration](./api.md#migrate-a-local-recording-to-direct-transcription).
+
 Request parameters that correspond to file uploads can be passed in many different forms:
 
 - `File` (or an object with the same structure)
